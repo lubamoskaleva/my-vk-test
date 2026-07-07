@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<script src="https://unpkg.com"></script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подходит ли тебе собственное дело? | MAXIMUM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#0a1f5c;
+  --blue2:#1a3a8a;
+  --orange:#f5821f;
+  --orange2:#e06b0a;
+  --light:#f0f4ff;
+  --gray:#f7f7f7;
+  --text:#1a1a2e;
+}
+body{font-family:'Segoe UI',Arial,sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+<script>vkBridge.send('VKWebAppInit');</script>
+
+/* TICKER */
+.ticker-wrap{background:var(--blue);padding:10px 0;overflow:hidden;white-space:nowrap}
+.ticker{display:inline-block;animation:ticker 22s linear infinite}
+.ticker span{color:#fff;font-size:13px;font-weight:600;letter-spacing:.05em;margin:0 40px}
+.ticker span::before{content:'◆ ';color:var(--orange)}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 60%,#2550b0 100%);padding:48px 24px 56px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border:40px solid rgba(245,130,31,.15);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;border:30px solid rgba(255,255,255,.06);border-radius:50%}
+.logo{display:inline-block;background:#fff;border-radius:10px;padding:10px 24px;margin-bottom:24px}
+.logo-maximum{font-size:26px;font-weight:900;letter-spacing:.03em;color:var(--blue);line-height:1}
+.logo-sub{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);margin-top:4px}
+.hero h1{font-size:clamp(22px,5vw,34px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:12px}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.75);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.hero-badge{display:inline-block;background:rgba(245,130,31,.2);border:1.5px solid rgba(245,130,31,.5);border-radius:20px;padding:6px 18px;color:#fff;font-size:12px;font-weight:700;margin-top:20px;letter-spacing:.05em}
+
+/* SECTION */
+.section{padding:40px 20px;max-width:600px;margin:0 auto}
+.section-title{font-size:22px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.section-desc{font-size:14px;line-height:1.7;color:#444}
+.section-desc strong{color:var(--blue);font-weight:700}
+.bullet-list{margin:16px 0 0 0;list-style:none}
+.bullet-list li{padding:10px 0 10px 28px;position:relative;font-size:14px;color:#333;border-bottom:1px solid #f0f0f0}
+.bullet-list li:last-child{border-bottom:none}
+.bullet-list li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:12px;height:12px;background:var(--orange);border-radius:50%}
+
+/* IMPORTANT BOX */
+.important{background:#fff3ee;border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:16px 18px;margin:24px 0;font-size:14px;line-height:1.6}
+.important strong{color:var(--orange)}
+
+/* FLIP SCALE CARDS */
+.scale-title{font-size:16px;font-weight:700;color:var(--blue);margin:32px 0 16px}
+.scale-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
+.flip-card{perspective:600px;height:80px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip-card:hover .flip-inner,.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+.flip-front{background:var(--blue);color:#fff}
+.flip-front .score{font-size:22px;font-weight:800;color:var(--orange)}
+.flip-front .slabel{font-size:9px;letter-spacing:.06em;opacity:.7;text-transform:uppercase;margin-top:2px}
+.flip-back{background:var(--orange);color:#fff;transform:rotateY(180deg)}
+.flip-back .desc{font-size:10px;font-weight:600;text-align:center;line-height:1.3}
+.scale-hint{font-size:11px;color:#999;text-align:center}
+
+/* DIVIDER */
+.divider{height:4px;background:linear-gradient(90deg,var(--blue),var(--orange),var(--blue));margin:0}
+
+/* PROGRESS BAR */
+.quiz-progress{position:sticky;top:0;z-index:100;background:#fff;border-bottom:2px solid var(--light);padding:12px 20px}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.progress-dots{display:flex;gap:8px;align-items:center}
+.pdot{width:28px;height:8px;border-radius:4px;background:#e0e7ff;transition:background .4s,width .3s}
+.pdot.active{background:var(--orange);width:44px}
+.pdot.done{background:var(--blue)}
+.score-live{font-size:13px;color:var(--orange);font-weight:800}
+
+/* BLOCK */
+.block{display:none;animation:fadeIn .5s ease}
+.block.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.block-badge{display:inline-block;background:#fff3ee;border:1.5px solid #ffd4b0;border-radius:20px;padding:4px 14px;font-size:11px;font-weight:700;color:var(--orange);letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
+.block-title{font-size:24px;font-weight:800;color:var(--blue);margin-bottom:24px}
+.question-card{background:#fff;border:1.5px solid #e0e7ff;border-radius:14px;padding:16px 18px;margin-bottom:12px;transition:border-color .3s,box-shadow .3s}
+.question-card.answered{border-color:var(--orange);box-shadow:0 2px 12px rgba(245,130,31,.15)}
+.question-text{font-size:14px;color:#333;line-height:1.5;margin-bottom:12px}
+.score-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn{flex:1;min-width:40px;height:40px;border:2px solid #e0e7ff;border-radius:10px;background:#fff;font-size:14px;font-weight:700;color:var(--blue);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.sbtn:hover{border-color:var(--orange);background:#fff8f3}
+.sbtn.selected{background:var(--orange);border-color:var(--orange);color:#fff;transform:scale(1.05)}
+.next-btn{width:100%;padding:16px;background:var(--blue);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:20px;transition:background .2s,transform .1s;letter-spacing:.04em}
+.next-btn:hover{background:var(--blue2)}
+.next-btn:active{transform:scale(.98)}
+.next-btn:disabled{background:#ccc;cursor:not-allowed}
+
+/* RESULT */
+#result{display:none;animation:fadeIn .6s ease}
+.result-score-wrap{text-align:center;padding:40px 20px 20px}
+.result-ring{width:120px;height:120px;border-radius:50%;border:6px solid var(--orange);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 16px;background:#fff;box-shadow:0 0 40px rgba(245,130,31,.2)}
+.result-ring .big{font-size:36px;font-weight:900;color:var(--blue)}
+.result-ring .max{font-size:13px;color:#999;font-weight:600}
+.result-title{font-size:20px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.result-card{border-radius:16px;padding:22px;margin:0 20px 16px;animation:fadeIn .8s ease .2s both}
+.result-card.low{background:#fff8f3;border:2px solid #ffd4b0}
+.result-card.mid{background:#fff3ee;border:2px solid var(--orange)}
+.result-card.high{background:#e8f0ff;border:2px solid var(--blue)}
+.result-card h3{font-size:20px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.result-card h3 span{color:var(--orange)}
+.result-card p{font-size:14px;line-height:1.7;color:#444}
+
+/* WHAT NEXT */
+.what-next{background:var(--light);padding:32px 20px;max-width:600px;margin:0 auto}
+.what-next h2{font-size:20px;font-weight:800;color:var(--blue);margin-bottom:16px}
+.next-q{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #dde5ff}
+.next-q:last-child{border-bottom:none}
+.nq-num{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.nq-text{font-size:14px;color:#333;line-height:1.5}
+.factors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.factor-card{background:#fff;border-radius:12px;padding:14px 16px;border:1.5px solid #e0e7ff;font-size:13px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:10px}
+.factor-icon{font-size:20px}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 100%);padding:40px 20px;text-align:center;max-width:100%}
+.cta-section h2{font-size:22px;font-weight:800;color:#fff;margin-bottom:8px}
+.cta-section p{font-size:14px;color:rgba(255,255,255,.8);margin-bottom:24px;line-height:1.6}
+.cta-phrase{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:12px;padding:16px 20px;color:var(--orange);font-size:18px;font-weight:900;letter-spacing:.08em;margin-bottom:16px}
+.cta-btn{display:inline-block;background:var(--orange);color:#fff;border:none;border-radius:14px;padding:16px 32px;font-size:16px;font-weight:800;cursor:pointer;transition:transform .2s,background .2s;letter-spacing:.04em;text-decoration:none}
+.cta-btn:hover{background:var(--orange2);transform:scale(1.03)}
+.cta-btn-secondary{background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff}
+.cta-btn-secondary:hover{background:rgba(255,255,255,.1)}
+.cta-buttons{display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:16px}
+.copy-hint{font-size:12px;color:rgba(255,255,255,.6);margin-top:10px}
+
+/* FOOTER */
+.site-footer{padding:20px;text-align:center;font-size:11px;line-height:1.6;color:#999;background:#fff}
+
+/* MOBILE */
+@media(max-width:400px){
+  .scale-grid{grid-template-columns:repeat(5,1fr);gap:4px}
+  .sbtn{min-width:32px;height:36px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>MAXIMUM · Бизнес нового поколения</span>
+    <span>Честная самодиагностика</span>
+    <span>Нет правильных и неправильных ответов</span>
+    <span>Отвечайте честно — как есть сейчас</span>
+    <span>80 баллов максимум · 4 блока · 20 вопросов</span>
+    <span>MAXIMUM · Бизнес нового поколения</span>
+    <span>Честная самодиагностика</span>
+    <span>Нет правильных и неправильных ответов</span>
+    <span>Отвечайте честно — как есть сейчас</span>
+    <span>80 баллов максимум · 4 блока · 20 вопросов</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="logo">
+    <div class="logo-maximum">MAXIMUM</div>
+    <div class="logo-sub">Бизнес нового поколения</div>
+  </div>
+  <h1>Как понять, подходит ли тебе<br><em>собственное дело?</em></h1>
+  <div class="hero-sub">Честная самодиагностика предпринимательского потенциала</div>
+  <div class="hero-badge">20 вопросов · ~5 минут · результат сразу</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- INTRO -->
+<div class="section">
+  <h2 class="section-title">Почему это важно</h2>
+  <p class="section-desc">Большинство людей никогда не проверяют себя на готовность к предпринимательству. Они просто делают выводы:<br><br>
+  — «Это не моё»<br>— «Я не предприниматель»<br>— «У меня не получится»<br><br>
+  <strong>Но предпринимательство — это не врождённый талант. Это мышление, навыки и готовность брать ответственность за свою жизнь.</strong></p>
+  <ul class="bullet-list" style="margin-top:20px">
+    <li>Насколько вам подходит собственное дело</li>
+    <li>Какие сильные стороны уже есть</li>
+    <li>Какие навыки стоит развивать</li>
+    <li>Какой следующий шаг будет для вас разумным</li>
+  </ul>
+  <div class="important">
+    <strong>Важно:</strong> Здесь нет правильных или неправильных ответов. Отвечайте честно. Не так, как «надо». А так, как есть сейчас.
+  </div>
+
+  <!-- FLIP SCALE -->
+  <div class="scale-title">Шкала оценки — нажмите на карточку</div>
+  <div class="scale-grid">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><span class="score">0</span><span class="slabel">баллов</span></div>
+        <div class="flip-back"><span class="desc">Совсем не про меня</span></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><span class="score">1</span><span class="slabel">балл</span></div>
+        <div class="flip-back"><span class="desc">Скорее нет</span></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><span class="score">2</span><span class="slabel">балла</span></div>
+        <div class="flip-back"><span class="desc">Иногда бывает</span></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><span class="score">3</span><span class="slabel">балла</span></div>
+        <div class="flip-back"><span class="desc">Скорее да</span></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><span class="score">4</span><span class="slabel">балла</span></div>
+        <div class="flip-back"><span class="desc">Полностью про меня</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scale-hint">Нажмите на карточку, чтобы увидеть описание балла</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUIZ -->
+<div id="quiz">
+  <div class="quiz-progress">
+    <div class="progress-label">
+      <span id="block-label">Блок 1 из 4</span>
+      <span class="score-live">Счёт: <span id="score-display">0</span> / 80</span>
+    </div>
+    <div class="progress-dots">
+      <div class="pdot active" id="dot-0"></div>
+      <div class="pdot" id="dot-1"></div>
+      <div class="pdot" id="dot-2"></div>
+      <div class="pdot" id="dot-3"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <!-- BLOCK 1 -->
+    <div class="block active" id="block-0">
+      <div class="block-badge">Блок 1 из 4</div>
+      <div class="block-title">Ответственность</div>
+      <div id="q-0-0" class="question-card">
+        <div class="question-text">1. Я предпочитаю влиять на ситуацию, а не ждать изменений.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(0,0,0)">0</button>
+          <button class="sbtn" onclick="selectScore(0,0,1)">1</button>
+          <button class="sbtn" onclick="selectScore(0,0,2)">2</button>
+          <button class="sbtn" onclick="selectScore(0,0,3)">3</button>
+          <button class="sbtn" onclick="selectScore(0,0,4)">4</button>
+        </div>
+      </div>
+      <div id="q-0-1" class="question-card">
+        <div class="question-text">2. Если что-то не получается, сначала ищу причины в своих действиях.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(0,1,0)">0</button>
+          <button class="sbtn" onclick="selectScore(0,1,1)">1</button>
+          <button class="sbtn" onclick="selectScore(0,1,2)">2</button>
+          <button class="sbtn" onclick="selectScore(0,1,3)">3</button>
+          <button class="sbtn" onclick="selectScore(0,1,4)">4</button>
+        </div>
+      </div>
+      <div id="q-0-2" class="question-card">
+        <div class="question-text">3. Мне комфортно принимать решения самостоятельно.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(0,2,0)">0</button>
+          <button class="sbtn" onclick="selectScore(0,2,1)">1</button>
+          <button class="sbtn" onclick="selectScore(0,2,2)">2</button>
+          <button class="sbtn" onclick="selectScore(0,2,3)">3</button>
+          <button class="sbtn" onclick="selectScore(0,2,4)">4</button>
+        </div>
+      </div>
+      <div id="q-0-3" class="question-card">
+        <div class="question-text">4. Я понимаю, что мой доход зависит от моих действий.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(0,3,0)">0</button>
+          <button class="sbtn" onclick="selectScore(0,3,1)">1</button>
+          <button class="sbtn" onclick="selectScore(0,3,2)">2</button>
+          <button class="sbtn" onclick="selectScore(0,3,3)">3</button>
+          <button class="sbtn" onclick="selectScore(0,3,4)">4</button>
+        </div>
+      </div>
+      <div id="q-0-4" class="question-card">
+        <div class="question-text">5. Я готов(а) учиться новому ради достижения целей.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(0,4,0)">0</button>
+          <button class="sbtn" onclick="selectScore(0,4,1)">1</button>
+          <button class="sbtn" onclick="selectScore(0,4,2)">2</button>
+          <button class="sbtn" onclick="selectScore(0,4,3)">3</button>
+          <button class="sbtn" onclick="selectScore(0,4,4)">4</button>
+        </div>
+      </div>
+      <button class="next-btn" id="next-0" onclick="nextBlock(0)" disabled>Следующий блок →</button>
+    </div>
+
+    <!-- BLOCK 2 -->
+    <div class="block" id="block-1">
+      <div class="block-badge">Блок 2 из 4</div>
+      <div class="block-title">Готовность к развитию</div>
+      <div id="q-1-0" class="question-card">
+        <div class="question-text">1. Мне интересно осваивать новые инструменты и технологии.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(1,0,0)">0</button>
+          <button class="sbtn" onclick="selectScore(1,0,1)">1</button>
+          <button class="sbtn" onclick="selectScore(1,0,2)">2</button>
+          <button class="sbtn" onclick="selectScore(1,0,3)">3</button>
+          <button class="sbtn" onclick="selectScore(1,0,4)">4</button>
+        </div>
+      </div>
+      <div id="q-1-1" class="question-card">
+        <div class="question-text">2. Я регулярно читаю, обучаюсь или изучаю что-то новое.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(1,1,0)">0</button>
+          <button class="sbtn" onclick="selectScore(1,1,1)">1</button>
+          <button class="sbtn" onclick="selectScore(1,1,2)">2</button>
+          <button class="sbtn" onclick="selectScore(1,1,3)">3</button>
+          <button class="sbtn" onclick="selectScore(1,1,4)">4</button>
+        </div>
+      </div>
+      <div id="q-1-2" class="question-card">
+        <div class="question-text">3. Меня вдохновляют истории людей, которые создали своё дело.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(1,2,0)">0</button>
+          <button class="sbtn" onclick="selectScore(1,2,1)">1</button>
+          <button class="sbtn" onclick="selectScore(1,2,2)">2</button>
+          <button class="sbtn" onclick="selectScore(1,2,3)">3</button>
+          <button class="sbtn" onclick="selectScore(1,2,4)">4</button>
+        </div>
+      </div>
+      <div id="q-1-3" class="question-card">
+        <div class="question-text">4. Я готов(а) менять привычные способы действий ради лучшего результата.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(1,3,0)">0</button>
+          <button class="sbtn" onclick="selectScore(1,3,1)">1</button>
+          <button class="sbtn" onclick="selectScore(1,3,2)">2</button>
+          <button class="sbtn" onclick="selectScore(1,3,3)">3</button>
+          <button class="sbtn" onclick="selectScore(1,3,4)">4</button>
+        </div>
+      </div>
+      <div id="q-1-4" class="question-card">
+        <div class="question-text">5. Я воспринимаю ошибки как опыт, а не как катастрофу.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(1,4,0)">0</button>
+          <button class="sbtn" onclick="selectScore(1,4,1)">1</button>
+          <button class="sbtn" onclick="selectScore(1,4,2)">2</button>
+          <button class="sbtn" onclick="selectScore(1,4,3)">3</button>
+          <button class="sbtn" onclick="selectScore(1,4,4)">4</button>
+        </div>
+      </div>
+      <button class="next-btn" id="next-1" onclick="nextBlock(1)" disabled>Следующий блок →</button>
+    </div>
+
+    <!-- BLOCK 3 -->
+    <div class="block" id="block-2">
+      <div class="block-badge">Блок 3 из 4</div>
+      <div class="block-title">Отношение к доходу</div>
+      <div id="q-2-0" class="question-card">
+        <div class="question-text">1. Я хотел(а) бы иметь несколько источников дохода.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(2,0,0)">0</button>
+          <button class="sbtn" onclick="selectScore(2,0,1)">1</button>
+          <button class="sbtn" onclick="selectScore(2,0,2)">2</button>
+          <button class="sbtn" onclick="selectScore(2,0,3)">3</button>
+          <button class="sbtn" onclick="selectScore(2,0,4)">4</button>
+        </div>
+      </div>
+      <div id="q-2-1" class="question-card">
+        <div class="question-text">2. Меня не устраивает зависимость только от зарплаты.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(2,1,0)">0</button>
+          <button class="sbtn" onclick="selectScore(2,1,1)">1</button>
+          <button class="sbtn" onclick="selectScore(2,1,2)">2</button>
+          <button class="sbtn" onclick="selectScore(2,1,3)">3</button>
+          <button class="sbtn" onclick="selectScore(2,1,4)">4</button>
+        </div>
+      </div>
+      <div id="q-2-2" class="question-card">
+        <div class="question-text">3. Для меня важна финансовая свобода.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(2,2,0)">0</button>
+          <button class="sbtn" onclick="selectScore(2,2,1)">1</button>
+          <button class="sbtn" onclick="selectScore(2,2,2)">2</button>
+          <button class="sbtn" onclick="selectScore(2,2,3)">3</button>
+          <button class="sbtn" onclick="selectScore(2,2,4)">4</button>
+        </div>
+      </div>
+      <div id="q-2-3" class="question-card">
+        <div class="question-text">4. Я хотел(а) бы сам(а) влиять на уровень своего дохода.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(2,3,0)">0</button>
+          <button class="sbtn" onclick="selectScore(2,3,1)">1</button>
+          <button class="sbtn" onclick="selectScore(2,3,2)">2</button>
+          <button class="sbtn" onclick="selectScore(2,3,3)">3</button>
+          <button class="sbtn" onclick="selectScore(2,3,4)">4</button>
+        </div>
+      </div>
+      <div id="q-2-4" class="question-card">
+        <div class="question-text">5. Мне интересны возможности создания долгосрочных активов.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(2,4,0)">0</button>
+          <button class="sbtn" onclick="selectScore(2,4,1)">1</button>
+          <button class="sbtn" onclick="selectScore(2,4,2)">2</button>
+          <button class="sbtn" onclick="selectScore(2,4,3)">3</button>
+          <button class="sbtn" onclick="selectScore(2,4,4)">4</button>
+        </div>
+      </div>
+      <button class="next-btn" id="next-2" onclick="nextBlock(2)" disabled>Следующий блок →</button>
+    </div>
+
+    <!-- BLOCK 4 -->
+    <div class="block" id="block-3">
+      <div class="block-badge">Блок 4 из 4</div>
+      <div class="block-title">Работа с людьми</div>
+      <div id="q-3-0" class="question-card">
+        <div class="question-text">1. Мне нравится помогать людям решать их задачи.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(3,0,0)">0</button>
+          <button class="sbtn" onclick="selectScore(3,0,1)">1</button>
+          <button class="sbtn" onclick="selectScore(3,0,2)">2</button>
+          <button class="sbtn" onclick="selectScore(3,0,3)">3</button>
+          <button class="sbtn" onclick="selectScore(3,0,4)">4</button>
+        </div>
+      </div>
+      <div id="q-3-1" class="question-card">
+        <div class="question-text">2. Я умею слушать собеседника.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(3,1,0)">0</button>
+          <button class="sbtn" onclick="selectScore(3,1,1)">1</button>
+          <button class="sbtn" onclick="selectScore(3,1,2)">2</button>
+          <button class="sbtn" onclick="selectScore(3,1,3)">3</button>
+          <button class="sbtn" onclick="selectScore(3,1,4)">4</button>
+        </div>
+      </div>
+      <div id="q-3-2" class="question-card">
+        <div class="question-text">3. Мне интересно общаться с новыми людьми.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(3,2,0)">0</button>
+          <button class="sbtn" onclick="selectScore(3,2,1)">1</button>
+          <button class="sbtn" onclick="selectScore(3,2,2)">2</button>
+          <button class="sbtn" onclick="selectScore(3,2,3)">3</button>
+          <button class="sbtn" onclick="selectScore(3,2,4)">4</button>
+        </div>
+      </div>
+      <div id="q-3-3" class="question-card">
+        <div class="question-text">4. Я готов(а) развивать навыки коммуникации.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(3,3,0)">0</button>
+          <button class="sbtn" onclick="selectScore(3,3,1)">1</button>
+          <button class="sbtn" onclick="selectScore(3,3,2)">2</button>
+          <button class="sbtn" onclick="selectScore(3,3,3)">3</button>
+          <button class="sbtn" onclick="selectScore(3,3,4)">4</button>
+        </div>
+      </div>
+      <div id="q-3-4" class="question-card">
+        <div class="question-text">5. Мне нравится быть частью сильного окружения.</div>
+        <div class="score-buttons">
+          <button class="sbtn" onclick="selectScore(3,4,0)">0</button>
+          <button class="sbtn" onclick="selectScore(3,4,1)">1</button>
+          <button class="sbtn" onclick="selectScore(3,4,2)">2</button>
+          <button class="sbtn" onclick="selectScore(3,4,3)">3</button>
+          <button class="sbtn" onclick="selectScore(3,4,4)">4</button>
+        </div>
+      </div>
+      <button class="next-btn" id="next-3" onclick="showResult()" disabled>Узнать результат →</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result">
+  <div class="result-score-wrap">
+    <div class="result-ring">
+      <span class="big" id="final-score">0</span>
+      <span class="max">из 80</span>
+    </div>
+    <div class="result-title" id="result-title">Ваш результат</div>
+  </div>
+
+  <div id="result-low" class="result-card low" style="display:none">
+    <h3>0–25 баллов — <span>Осознанный старт</span></h3>
+    <p>Сейчас вам комфортнее стабильность и понятные рамки. Это нормально. Возможно, сейчас не лучший момент для собственного дела. Сначала стоит укрепить уверенность в себе и развивать новые навыки.</p>
+  </div>
+  <div id="result-mid" class="result-card mid" style="display:none">
+    <h3>26–50 баллов — <span>Предпринимательский потенциал</span></h3>
+    <p>У вас уже есть предпринимательский потенциал. Некоторые качества сформированы, другие находятся в процессе развития. Для вас может быть полезен бизнес с наставничеством и пошаговой системой.</p>
+  </div>
+  <div id="result-high" class="result-card high" style="display:none">
+    <h3>51–80 баллов — <span>Яркое мышление</span></h3>
+    <p>У вас ярко выражено предпринимательское мышление. Вы готовы брать ответственность, учиться и создавать новые возможности. Вероятно, собственное дело может стать для вас серьёзной точкой роста.</p>
+  </div>
+
+  <div class="what-next" id="what-next-section" style="display:none">
+    <h2>Что дальше?</h2>
+    <p style="font-size:14px;color:#444;margin-bottom:16px">Если вы набрали более 26 баллов, задайте себе три вопроса:</p>
+    <div class="next-q">
+      <div class="nq-num">1</div>
+      <div class="nq-text">Каких навыков мне сейчас не хватает?</div>
+    </div>
+    <div class="next-q">
+      <div class="nq-num">2</div>
+      <div class="nq-text">Какое окружение поможет мне расти быстрее?</div>
+    </div>
+    <div class="next-q">
+      <div class="nq-num">3</div>
+      <div class="nq-text">Какие современные инструменты могут ускорить мой путь?</div>
+    </div>
+    <p style="font-size:13px;color:#555;margin-top:20px;margin-bottom:12px">Сегодня для старта собственного дела уже недостаточно только желания. Нужны:</p>
+    <div class="factors">
+      <div class="factor-card"><span class="factor-icon">⚙️</span>Система</div>
+      <div class="factor-card"><span class="factor-icon">🤖</span>Технологии</div>
+      <div class="factor-card"><span class="factor-icon">📚</span>Обучение</div>
+      <div class="factor-card"><span class="factor-icon">👥</span>Сильное окружение</div>
+    </div>
+    <p style="font-size:13px;color:#666;margin-top:16px">Именно эти факторы чаще всего определяют скорость роста.</p>
+  </div>
+
+  <div class="cta-section">
+    <h2>Подарок для вас</h2>
+    <p>Если хотите получить разбор результатов и рекомендации по дальнейшему развитию, напишите в сообщения:</p>
+    <div class="cta-phrase">ХОЧУ РАЗОБРАТЬСЯ</div>
+    <div class="cta-buttons">
+      <a class="cta-btn" href="https://vk.me/project_maximum" target="_blank" rel="noopener">Написать слово</a>
+      <button class="cta-btn cta-btn-secondary" onclick="copyPhrase()">Скопировать слово</button>
+    </div>
+    <div class="copy-hint" id="copy-hint">И мы отправим вам дополнительные материалы по развитию предпринимательского мышления</div>
+  </div>
+</div>
+
+<div class="site-footer">Этот сайт не собирает персональные данные<br>Ссылка на этот сайт является публичной</div>
+
+<script>
+const scores = Array.from({length:4},()=>Array(5).fill(null));
+
+function selectScore(block,q,val){
+  scores[block][q]=val;
+  const btns=document.querySelectorAll(`#q-${block}-${q} .sbtn`);
+  btns.forEach((b,i)=>{
+    b.classList.toggle('selected',i===val);
+  });
+  document.getElementById(`q-${block}-${q}`).classList.add('answered');
+  updateProgress(block);
+  updateScoreDisplay();
+}
+
+function updateProgress(block){
+  const answered=scores[block].filter(s=>s!==null).length;
+  const btn=document.getElementById(`next-${block}`);
+  if(btn) btn.disabled = answered<5;
+}
+
+function updateScoreDisplay(){
+  const total=scores.flat().reduce((a,v)=>a+(v||0),0);
+  document.getElementById('score-display').textContent=total;
+}
+
+function nextBlock(current){
+  document.getElementById(`block-${current}`).classList.remove('active');
+  const next=current+1;
+  document.getElementById(`block-${next}`).classList.add('active');
+  document.getElementById(`dot-${current}`).classList.remove('active');
+  document.getElementById(`dot-${current}`).classList.add('done');
+  document.getElementById(`dot-${next}`).classList.add('active');
+  document.getElementById('block-label').textContent=`Блок ${next+1} из 4`;
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showResult(){
+  const total=scores.flat().reduce((a,v)=>a+(v||0),0);
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('result').style.display='block';
+  document.getElementById('final-score').textContent=total;
+  if(total<=25){
+    document.getElementById('result-low').style.display='block';
+    document.getElementById('result-title').textContent='Осознанный старт';
+  }else if(total<=50){
+    document.getElementById('result-mid').style.display='block';
+    document.getElementById('result-title').textContent='Предпринимательский потенциал';
+    document.getElementById('what-next-section').style.display='block';
+  }else{
+    document.getElementById('result-high').style.display='block';
+    document.getElementById('result-title').textContent='Ярко выраженное мышление';
+    document.getElementById('what-next-section').style.display='block';
+  }
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function copyPhrase(){
+  navigator.clipboard.writeText('ХОЧУ РАЗОБРАТЬСЯ').then(()=>{
+    const hint=document.getElementById('copy-hint');
+    hint.textContent='✅ Скопировано! Вставьте в сообщение.';
+    hint.style.color='#90ee90';
+    setTimeout(()=>{
+      hint.textContent='И мы отправим вам дополнительные материалы по развитию предпринимательского мышления';
+      hint.style.color='';
+    },2500);
+  });
+}
+</script>
+</body>
+</html>
